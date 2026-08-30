@@ -1,0 +1,1 @@
+import{F as e,M as t,b as n,f as r,l as i}from"./constants-3kssvG7E.js";var a=e(t(),1);function o(e,t,o=null){let[s,c]=(0,a.useState)(o),[l,u]=(0,a.useState)(!0),[d,f]=(0,a.useState)(``);return(0,a.useEffect)(()=>r(n(i,e,t),e=>{c(e.exists()?{id:e.id,...e.data()}:o),u(!1),f(``)},e=>{u(!1),f(e.message)}),[e,t,o]),{data:s,loading:l,error:d}}export{o as t};

@@ -1,0 +1,169 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-base: #050816;
+  --bg-panel: rgba(10, 15, 30, 0.72);
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Outfit", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(103, 232, 249, 0.12), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(96, 165, 250, 0.16), transparent 30%),
+    radial-gradient(circle at 65% 72%, rgba(192, 132, 252, 0.15), transparent 32%),
+    linear-gradient(160deg, #040712 0%, #07101f 45%, #03050d 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(70px);
+  opacity: 0.28;
+  z-index: -20;
+}
+
+body::before {
+  width: 18rem;
+  height: 18rem;
+  top: 12%;
+  right: 6%;
+  background: rgba(34, 211, 238, 0.38);
+}
+
+body::after {
+  width: 22rem;
+  height: 22rem;
+  bottom: 5%;
+  left: 4%;
+  background: rgba(168, 85, 247, 0.26);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.glass-panel {
+  position: relative;
+  background: linear-gradient(145deg, rgba(10, 15, 30, 0.82), rgba(15, 23, 42, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 24px 80px rgba(2, 6, 23, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+}
+
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 28%);
+  opacity: 0.8;
+}
+
+.glass-panel > * {
+  position: relative;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #67e8f9 0%, #60a5fa 35%, #c084fc 72%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cosmic-grid {
+  background-image:
+    linear-gradient(rgba(103, 232, 249, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 232, 249, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9), transparent 82%);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(14px);
+  opacity: 0.5;
+  animation: float 18s ease-in-out infinite;
+}
+
+.orb-one {
+  top: -5rem;
+  right: 4%;
+  width: 24rem;
+  height: 24rem;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.28), transparent 70%);
+}
+
+.orb-two {
+  bottom: 10%;
+  left: -6rem;
+  width: 28rem;
+  height: 28rem;
+  animation-delay: -6s;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.24), transparent 72%);
+}
+
+.orb-three {
+  top: 36%;
+  right: 30%;
+  width: 18rem;
+  height: 18rem;
+  animation-delay: -10s;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.2), transparent 72%);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.03);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background: linear-gradient(180deg, rgba(103, 232, 249, 0.65), rgba(192, 132, 252, 0.55));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+}
